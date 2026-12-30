@@ -598,6 +598,11 @@
     display:block; margin-bottom:0.8rem; font-variation-settings: normal;
   }
 
+  .form { scroll-margin-top:5.5rem; }
+  .form-title { font-variation-settings:'opsz' 7,'wdth' 88,'wght' 900; font-weight:900; font-size:1.45rem; line-height:1.08; margin-bottom:1.3rem; }
+  .form-note { font-size:0.92rem; line-height:1.3; margin-top:0.9rem; }
+  .handy-leiste { display:none; }
+
   /* ══ REVEAL ══ */
   .reveal { visibility:hidden; }
   .reveal.visible { visibility:visible; animation: rise .5s ease both; }
@@ -632,11 +637,11 @@
     .nav-links.open { display:flex; }
     .nav-cta-desktop { display:none; }
 
-    #hero { padding-top:7rem; }
+    #hero { padding-top:6.2rem; }
     .hero-grid { grid-template-columns:1fr; gap:2.5rem; }
-    .hero-figure { order:-1; max-width:420px; margin:0 auto; }
+    .hero-figure { max-width:420px; margin:0 auto; }
     .hero-text { max-width:none; }
-    .hero-stats { gap:1.8rem; justify-content:space-between; }
+    .hero-stats { display:grid; grid-template-columns:auto auto auto; gap:1rem; justify-content:space-between; }
 
     .split-2, .contact-grid, .faq-grid, .extras, .prozess-grid { grid-template-columns:1fr; }
     .pricing-grid, .t-grid { grid-template-columns:1fr; }
@@ -644,20 +649,35 @@
     .tab-btn { flex:1; padding:0.8rem 0.4rem; font-size:0.66rem; letter-spacing:0.1em; }
 
     .form { padding:1.6rem; }
+    .form-group input, .form-group select, .form-group textarea { font-size:16px; }
     .modal-content { padding:2rem 1.4rem; }
     /* Platz fuer die schwebenden Buttons unten rechts */
-    footer { padding:3rem var(--pad-x) 8.5rem; }
+    footer { padding:3rem var(--pad-x) 6.5rem; }
     .footer-inner { flex-direction:column; align-items:flex-start; gap:1.8rem; }
     .footer-logo svg { height:66px; }
-    .to-top { right:1.6rem; bottom:5.4rem; }
+    .wa-btn, .to-top, .to-top.show { display:none; }
+    .handy-leiste {
+      position:fixed; left:0; right:0; bottom:0; z-index:90; display:flex; gap:0.7rem;
+      padding:0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+      background:var(--paper); border-top:1px solid var(--ink); visibility:hidden;
+    }
+    .handy-leiste.show { visibility:visible; }
+    .handy-leiste .btn { padding:0.9rem 0.6rem; font-size:0.68rem; letter-spacing:0.08em; text-align:center; white-space:nowrap; }
+    .handy-leiste .btn-solid { flex:1; }
+    .handy-leiste .btn:last-child { padding:0 0.8rem; display:flex; align-items:center; }
+    .handy-leiste svg { width:22px; height:22px; fill:currentColor; display:block; }
   }
 
   @media (max-width: 480px) {
-    .hero-stats { flex-wrap:wrap; gap:1.2rem 2rem; }
+    .stat-label { font-size:0.82rem; }
+    .hero-btns .btn { width:100%; text-align:center; }
     .row-card { flex-direction:column; align-items:flex-start; gap:0.9rem; }
     .form-row { grid-template-columns:1fr; gap:0; }
-    .cookie-btns { width:100%; }
-    .cookie-btns .btn { width:100%; text-align:center; }
+    .cookie { padding:0.9rem var(--pad-x); }
+    .cookie-inner { gap:0.8rem; }
+    .cookie-text { font-size:0.86rem; }
+    .cookie-btns, .cookie-btns .btn { width:100%; text-align:center; }
+    .cookie-btns .btn { padding:0.7rem; }
   }
 </style>
 </head>
@@ -675,7 +695,7 @@
       <li><a href="#trainer">Trainer</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a href="#contact" class="btn btn-sm nav-cta-desktop">Jetzt anfragen</a>
+    <a href="#contactForm" class="btn btn-sm nav-cta-desktop">Jetzt anfragen</a>
     <button class="nav-toggle sub" onclick="toggleMenu()" aria-label="Menü öffnen">Menü</button>
   </div>
 </nav>
@@ -689,7 +709,7 @@
       <p class="hero-brand display">MattFabrik</p>
       <p class="hero-text">Vom ersten Zug bis zum Turnierniveau. Für jede Spielerin und jeden Spieler finden wir das passende Training. Professionell und online, bequem von zu Hause.</p>
       <div class="hero-btns">
-        <a href="#contact" class="btn btn-solid">Schnupperstunde buchen</a>
+        <a href="#contactForm" class="btn btn-solid">Schnupperstunde anfragen</a>
         <a href="#pricing" class="btn">Preise ansehen</a>
       </div>
       <div class="hero-stats">
@@ -769,7 +789,7 @@
           <li>Echte Turniererfolge erzielen</li>
           <li>Spaß in kleinen Gruppen</li>
         </ul>
-        <a href="#contact" class="btn btn-solid">Für mein Kind anfragen</a>
+        <a href="#contactForm" class="btn btn-solid" onclick="vorwahl('kind')">Für mein Kind anfragen</a>
       </div>
       <div class="aud reveal">
         <span class="aud-num">02</span>
@@ -782,7 +802,7 @@
           <li>Flexible Termine, auch abends</li>
           <li>Netzwerk und Community</li>
         </ul>
-        <a href="#contact" class="btn btn-solid">Für mich anfragen</a>
+        <a href="#contactForm" class="btn btn-solid" onclick="vorwahl('erwachsen')">Für mich anfragen</a>
       </div>
     </div>
   </div>
@@ -918,7 +938,7 @@
           <span class="new">Gratis</span>
         </div>
         <p>Einzelstunde, eine Stunde, unverbindlich.</p>
-        <a href="#contact" class="btn" style="margin-top:0.9rem;">Jetzt buchen</a>
+        <a href="#contactForm" class="btn" style="margin-top:0.9rem;">Schnupperstunde anfragen</a>
       </div>
       <div class="stack">
         <div class="row-card">
@@ -1008,20 +1028,15 @@
         </div>
       </div>
       <div class="reveal">
-        <div class="form" id="contactForm">
-          <div class="form-row">
-            <div class="form-group">
-              <label class="sub" for="fname">Vorname</label>
-              <input type="text" placeholder="Lena / Max" id="fname" autocomplete="given-name">
-            </div>
-            <div class="form-group">
-              <label class="sub" for="lname">Nachname</label>
-              <input type="text" placeholder="Mustermann" id="lname" autocomplete="family-name">
-            </div>
+        <form class="form" id="contactForm" onsubmit="submitForm(); return false;" novalidate>
+          <h3 class="form-title">Frag hier deine kostenlose Schnupperstunde an.</h3>
+          <div class="form-group">
+            <label class="sub" for="fname">Dein Name</label>
+            <input type="text" id="fname" autocomplete="name" required>
           </div>
           <div class="form-group">
             <label class="sub" for="email">E-Mail</label>
-            <input type="email" placeholder="deine@email.de" id="email" autocomplete="email">
+            <input type="email" id="email" autocomplete="email" required>
           </div>
           <div class="form-group">
             <label class="sub" for="forwhom">Ich suche Training für</label>
@@ -1047,10 +1062,11 @@
             <label class="sub" for="message">Nachricht (optional)</label>
             <textarea rows="3" placeholder="Was möchtest du erreichen? Gibt es einen Wunschtermin?" id="message"></textarea>
           </div>
-          <button class="form-submit" onclick="submitForm()">Anfrage senden</button>
+          <button type="submit" class="form-submit">Anfrage senden</button>
+          <p class="form-note">Die erste Stunde kostet nichts und verpflichtet dich zu nichts.</p>
           <div class="form-message" id="formSuccess">Vielen Dank! Wir melden uns innerhalb von 24 Stunden bei dir.</div>
-          <div class="form-message" id="formError"></div>
-        </div>
+          <div class="form-message" id="formError" role="alert"></div>
+        </form>
       </div>
     </div>
   </div>
@@ -1112,6 +1128,9 @@
       <a href="#impressum" onclick="openModal('impressum')">Impressum</a>
       <a href="#datenschutz" onclick="openModal('datenschutz')">Datenschutz</a>
       <a href="mailto:jakob@mattfabrik.de">Kontakt</a>
+      <a href="/schachunterricht-online-kinder/">Schach für Kinder</a>
+      <a href="/schach-lernen-erwachsene/">Schach für Erwachsene</a>
+      <a href="/schachtraining-fuer-vereine/">Für Schachvereine</a>
     </div>
     <div class="footer-copy">© 2026 MattFabrik Schachschule Hamburg</div>
   </div>
@@ -1125,11 +1144,17 @@
 
 <button class="to-top" id="backToTop" onclick="scrollToTop()" aria-label="Nach oben">↑</button>
 
+<!-- Leiste unten, nur Handy -->
+<div class="handy-leiste" id="handyLeiste">
+  <a href="#contactForm" class="btn btn-solid">Schnupperstunde anfragen</a>
+  <a href="https://wa.me/4917632217963?text=Hallo%20MattFabrik,%20ich%20interessiere%20mich%20f%C3%BCr%20Schachtraining." class="btn" target="_blank" rel="noopener" aria-label="WhatsApp Kontakt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.99 2.896 9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.887 9.885m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.88 11.88 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></a>
+</div>
+
 <!-- Cookie-Hinweis -->
 <div class="cookie inverted" id="cookieBanner">
   <div class="cookie-inner">
     <p class="cookie-text">
-      Diese Webseite verwendet ausschließlich technisch notwendige Ressourcen. Die Schrift wird von unserem eigenen Server geladen, das Kontaktformular läuft über Formspree. Es werden keine Tracking-Cookies gesetzt; eine eigene Besucherstatistik zählt Aufrufe ohne Cookies und ohne Speicherung deiner IP-Adresse. Details findest du in unserer <a onclick="closeCookieBanner();openModal('datenschutz')">Datenschutzerklärung</a>.
+      Wir setzen keine Tracking-Cookies. Eine eigene Statistik zählt Aufrufe ohne Speicherung deiner IP-Adresse. Mehr dazu im <a href="#datenschutz" onclick="closeCookieBanner();openModal('datenschutz')">Datenschutz</a>.
     </p>
     <div class="cookie-btns">
       <button class="btn" onclick="acceptCookies()">Verstanden</button>
@@ -1326,7 +1351,6 @@
   // ── Kontaktformular (Formspree) ────────────────────────────
   async function submitForm() {
     const fname = document.getElementById('fname').value.trim();
-    const lname = document.getElementById('lname').value.trim();
     const email = document.getElementById('email').value.trim();
     const forwhom = document.getElementById('forwhom').value;
     const level = document.getElementById('level').value;
@@ -1343,7 +1367,7 @@
     }
     errorBox.style.display = 'none';
 
-    if (!fname || !email) { fail('Bitte Vorname und E-Mail ausfüllen.'); return; }
+    if (!fname || !email) { fail('Bitte Name und E-Mail ausfüllen.'); document.getElementById(fname ? 'email' : 'fname').focus(); return; }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) { fail('Bitte eine gültige E-Mail-Adresse eingeben.'); return; }
 
@@ -1355,7 +1379,7 @@
         method: 'POST',
         headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: fname + ' ' + lname,
+          name: fname,
           email: email,
           'Training für': forwhom || 'nicht angegeben',
           'Aktuelles Niveau': level || 'nicht angegeben',
@@ -1367,7 +1391,7 @@
       if (response.ok) {
         successBox.style.display = 'block';
         submitBtn.style.display = 'none';
-        ['fname','lname','email','forwhom','level','message'].forEach(id => {
+        ['fname','email','forwhom','level','message'].forEach(id => {
           document.getElementById(id).value = '';
         });
       } else {
@@ -1377,6 +1401,29 @@
       fail('Verbindungsproblem. Bitte versuche es erneut oder schreibe direkt an jakob@mattfabrik.de');
     }
   }
+
+  // ── Vorauswahl im Formular, auch über /?fuer=kind, erwachsen oder verein ──
+  function vorwahl(fuer) {
+    const nr = { erwachsen: 1, kind: 2 }[fuer];
+    if (nr) document.getElementById('forwhom').selectedIndex = nr;
+    if (fuer === 'verein') document.getElementById('message').value = 'Unser Verein: ';
+  }
+  vorwahl(new URLSearchParams(location.search).get('fuer'));
+
+  // ── Handy-Leiste: erst nach dem ersten Knopf, nicht über dem Formular ──
+  (function () {
+    const leiste = document.getElementById('handyLeiste');
+    const ziele = [document.querySelector('.hero-btns'), document.getElementById('contactForm')];
+    function pruefen() {
+      leiste.classList.toggle('show', !ziele.some(z => {
+        const k = z.getBoundingClientRect();
+        return k.bottom > 0 && k.top < window.innerHeight;
+      }));
+    }
+    window.addEventListener('scroll', pruefen, { passive: true });
+    window.addEventListener('resize', pruefen);
+    pruefen();
+  })();
 
   // ── Mobile-Menü ────────────────────────────────────────────
   function toggleMenu() {
